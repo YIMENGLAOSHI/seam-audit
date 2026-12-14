@@ -1,0 +1,13 @@
+# title: 接缝测试
+# key: C
+# time: 4/4
+# voices: rh
+# voice: rh
+1: C5 E5 G5 C6
+2: B4 G4 E4 C4
+3: C6 E6 G6 C7
+4: B5 G5 E5 C5
+5: F2 A2 C3 F3
+6: E2 C2 A1 F1
+7: G3 B3 D4 G4
+8: F2 D2 B1 G1

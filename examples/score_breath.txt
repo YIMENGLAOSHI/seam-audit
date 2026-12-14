@@ -1,0 +1,15 @@
+# title: 气口测试
+# key: C
+# time: 4/4
+# voices: rh
+# voice: rh
+1: C5 E5 G5 B4
+2: B4 G4 E4 C4
+dim
+3: C5 E5 G5 B4
+4: B4 G4 E4 C4
+5: C5 E5 G5 B4
+dim
+6: B4 G4 E4 C4
+7: C5 E5 G5 B4
+8: B4 G4 E4 C4
