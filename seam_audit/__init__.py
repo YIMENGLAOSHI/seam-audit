@@ -7,5 +7,5 @@
 规则即数据；判定器与生成器分离；每次返工固化成一条判据。
 """
 
-__version__ = "0.1.0"
-__all__ = ["ir", "judge", "adapters", "report", "cli"]
+__version__ = "0.2.0"
+__all__ = ["ir", "judge", "adapters", "report", "cli", "blocks", "capsule_bridge"]

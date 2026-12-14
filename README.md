@@ -1,7 +1,7 @@
 # seam-audit · 通用接缝审计器
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 零依赖 · 独立工具产品
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 核心零依赖（封囊可选 ai-capsule）· 独立工具产品
 > 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index)
 
 **把「分块生成再拼接」的接缝，变成可数的判据。**
@@ -55,6 +55,13 @@ python -m seam_audit.cli audit report.md --format json -o seam_report.json
 python -m seam_audit.cli audit report.md --format markdown -o SEAM_REPORT.md
 ```
 
+**多 Agent 逐块产物**（v0.2，真实流水线入口）：
+
+```bash
+# 目录里每个文件 = 一次生成调用；按文件名字典序，--adapter auto 按扩展名推断
+python -m seam_audit.cli audit --blocks ./agent_outputs --adapter auto --jump-max 0.55
+```
+
 退出码：`0` = pass，`1` = warn/fail（可直接接 CI 门禁）。
 
 ## 实测：接缝与气口被正确区分
@@ -72,6 +79,38 @@ $ python -m seam_audit.cli audit examples/breathing_article.txt --adapter articl
 
 代码与乐谱同样验证：量子函数块→信贷模型脚本被抓出；乐谱里无准备大跳被点名、
 加了渐弱收束（dim）后重启率从 43% 降到 0%。
+
+## 多块输入 → 复现胶囊（v0.2）
+
+现实里接缝最常发生在**多个 Agent 各写一块再拼**的时候。v0.2 直接吃块目录：
+
+```bash
+python -m seam_audit.cli audit --blocks examples/blocks_seamed --jump-max 0.55
+# [FAIL] blocks:article · 重启率 100% · 5 单位 / 5 块
+
+python -m seam_audit.cli audit --blocks examples/blocks_breathing --jump-max 0.55
+# [PASS] blocks:article · 重启率 0% · 4 单位 / 4 块
+```
+
+每个块文件记录 `sha256 + 字节数`，块顺序按文件名字典序（不依赖 mtime），
+**provenance 不含绝对路径**——这是能跨机器复现的前提。
+
+再把审计封进 [ai-capsule](https://github.com/yimeng2026/ai-capsule)（可选依赖）：
+
+```bash
+python -m seam_audit.cli audit --blocks ./agent_outputs \
+  --capsule ./seam.capsule --jump-max 0.55 --max-restart 0.4
+```
+
+链路：`块目录 → 重新解析 → 重新判定 → 出报告 → 封囊 → verify → replay`。
+关键设计：
+
+- **单一事实源**：封囊时不接收算好的报告，从块目录重新生成，报告与判定器同源。
+- **块即参数**：`param_globs=['blocks/*']`，replay 先把块还原到 `{{OUT}}/blocks` 再跑判定。
+- **配方无绝对路径**：argv 全用 `{{OUT}}` 占位；换目录 replay 后报告逐字节一致。
+- **可证伪**：改任一块 → 报告哈希变；改胶囊里任一签名文件 → `verify` 报不匹配。
+
+一键复现：`python demo_v02.py` → `artifacts/demo_v02_report.md`（7/7 通过）。
 
 ## 适配器
 
@@ -96,18 +135,20 @@ $ python -m seam_audit.cli audit examples/breathing_article.txt --adapter articl
 
 ```bash
 python -m seam_audit.cli selftest     # 7/7
+python demo.py                        # v0.1 端到端 5/5
+python demo_v02.py                    # v0.2 端到端 7/7（含胶囊 replay）
 python -m pytest tests -q             # 若装了 pytest；否则：
-python -c "import sys;sys.path.insert(0,'.');import tests.test_seam_audit as m;[(getattr(m,n)()) for n in dir(m) if n.startswith('test_')]"
+python -c "import sys;sys.path.insert(0,'.');import tests.test_seam_audit as a,tests.test_blocks_capsule as b;[(getattr(m,n)()) for m in (a,b) for n in dir(m) if n.startswith('test_')]"
 ```
 
-9 个单元测试覆盖：距离函数、参数对齐 ScoreIR、IR 合法性、三类适配器、确定性、
-真接缝/真气口区分。
+18 个单元测试覆盖：距离函数、参数对齐 ScoreIR、IR 合法性、四类适配器、确定性、
+真接缝/真气口区分、块发现/哈希溯源、配方无绝对路径、胶囊封存/校验/replay/篡改拦截。
 
 ## 缘起与路线
 
-- **v0.1**（本版）：统一 IR + 领域无关判定器 + 四个适配器 + 可证伪自检 + CLI。
-- **v0.2 计划**：`--blocks DIR` 直接吃多 agent 的逐块输出；报告加原文锚点定位；
-  JSON Schema 固化 IR，允许第三方写适配器。
-- **v0.3 计划**：与 `ai-capsule` 联动，把「接缝审计报告」封进复现胶囊；接 CI Action。
+- **v0.1**：统一 IR + 领域无关判定器 + 四个适配器 + 可证伪自检 + CLI。
+- **v0.2**（本版）：多 Agent 块目录入口 + 块哈希溯源 + 与 `ai-capsule` 联动的确定性封囊/replay。
+- **v0.3 计划**：报告加原文锚点定位；IR 出 JSON Schema 与一致性测试，允许第三方写适配器；
+  接 GitHub Action 门禁。
 
 MIT 许可。方法论：[PARADIGM-OF-NATURAL-GROWTH](https://github.com/yimeng2026/score-universal-ir/blob/main/docs/PARADIGM-OF-NATURAL-GROWTH.md)（气口工程一节）。
