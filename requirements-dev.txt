@@ -1,0 +1,3 @@
+# 测试依赖：python -m pytest tests -q
+# 注：seam_audit.capsule_bridge 对 ai-capsule 的依赖是惰性可选的，未列入。
+pytest>=8.0
