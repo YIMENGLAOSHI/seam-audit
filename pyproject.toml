@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seam-audit"
+version = "0.2.0"
+description = "通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yimeng" }]
+keywords = ["seam", "audit", "generative-ai", "multi-agent", "cli",
+            "supply-chain-integrity", "verification", "quality-assurance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yimeng2026/seam-audit"
+
+[project.scripts]
+seam-audit = "seam_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["seam_audit*"]
