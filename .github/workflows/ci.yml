@@ -22,11 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-        - name: install test deps
-          run: python -m pip install -r requirements-dev.txt
-        - name: leak gate (凭据 + 个体级标识，先于测试)
-          # 公开仓不能只靠"我记得没放患者数据"。这条门扫所有文本文件的凭据形状，
-          # 以及数据文件的列名/键名；患者级表一旦进了公开历史，删提交也收不回来。
-          run: python tools/leak_gate.py --strict
-        - name: pytest
-          run: python -m pytest tests -q
+      - name: install test deps
+        run: python -m pip install -r requirements-dev.txt
+      # 公开仓不能只靠"我记得没放患者数据"。这条门扫所有文本文件的凭据形状，
+      # 以及数据文件的列名/键名；患者级表一旦进了公开历史，删提交也收不回来。
+      - name: leak gate (凭据 + 个体级标识，先于测试)
+        run: python tools/leak_gate.py --strict
+      - name: pytest
+        run: python -m pytest tests -q
