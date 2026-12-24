@@ -2,11 +2,11 @@
 
 > [!NOTE]
 > **📌 仓库状态** · 🟢 活跃 · `Python` · 核心零依赖（封囊可选 ai-capsule）· 独立工具产品
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index)
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index)
 
 **把「分块生成再拼接」的接缝，变成可数的判据。**
 
-源自 [Score Universal IR](https://github.com/yimeng2026/score-universal-ir) 的气口工程：
+源自 [Score Universal IR](https://github.com/YIMENGLAOSHI/score-universal-ir) 的气口工程：
 在乐谱里，一个批评是「断断续续的」。把它拆开后发现——**断续不是缺陷，无功能的断续才是**。
 渐弱收束、句读、级进续接的断是「气口」（有意的标点）；静默后的无准备大跳是「接缝」
 （生成器丢线重起）。ScoreIR 把这件事变成了 `phrase_continuation` 判据。
@@ -40,7 +40,7 @@ max_restart=0.45`。
 零外部依赖，Python 3.10+：
 
 ```bash
-git clone https://github.com/yimeng2026/seam-audit.git && cd seam-audit
+git clone https://github.com/YIMENGLAOSHI/seam-audit.git && cd seam-audit
 
 # 自检（7 个可证伪对照，无需外部文件）
 python -m seam_audit.cli selftest
@@ -95,7 +95,7 @@ python -m seam_audit.cli audit --blocks examples/blocks_breathing --jump-max 0.5
 每个块文件记录 `sha256 + 字节数`，块顺序按文件名字典序（不依赖 mtime），
 **provenance 不含绝对路径**——这是能跨机器复现的前提。
 
-再把审计封进 [ai-capsule](https://github.com/yimeng2026/ai-capsule)（可选依赖）：
+再把审计封进 [ai-capsule](https://github.com/YIMENGLAOSHI/ai-capsule)（可选依赖）：
 
 ```bash
 python -m seam_audit.cli audit --blocks ./agent_outputs \
@@ -151,4 +151,4 @@ python -c "import sys;sys.path.insert(0,'.');import tests.test_seam_audit as a,t
 - **v0.3 计划**：报告加原文锚点定位；IR 出 JSON Schema 与一致性测试，允许第三方写适配器；
   接 GitHub Action 门禁。
 
-MIT 许可。方法论：[PARADIGM-OF-NATURAL-GROWTH](https://github.com/yimeng2026/score-universal-ir/blob/main/docs/PARADIGM-OF-NATURAL-GROWTH.md)（气口工程一节）。
+MIT 许可。方法论：[PARADIGM-OF-NATURAL-GROWTH](https://github.com/YIMENGLAOSHI/score-universal-ir/blob/main/docs/PARADIGM-OF-NATURAL-GROWTH.md)（气口工程一节）。
