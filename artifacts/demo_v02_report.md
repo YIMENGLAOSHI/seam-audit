@@ -7,11 +7,7 @@
 |---|:---:|---|
 | 多块·有接缝判 FAIL | PASS | 重启率 100% · 5 单位 / 5 块 |
 | 多块·有认领判 PASS | PASS | 重启率 0% · 4 单位 / 4 块 |
-| 块改动改变报告哈希 | PASS | {
-  "tool": "seam-audit",
-  "dom… → {
-  "tool": "seam-audit",
-  "dom… |
+| 块改动改变报告哈希 | PASS | {  "tool": "seam-audit",  "dom… → {  "tool": "seam-audit",  "dom… |
 | 封囊后完整性校验 | PASS | 7 文件 · 缺口 无 |
 | 配方无绝对路径 | PASS |  |
 | 换目录 replay 逐字节一致 | PASS | 签名 6 · 不一致 无 |
