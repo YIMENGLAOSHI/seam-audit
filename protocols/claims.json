@@ -1,6 +1,44 @@
 {
   "repo": "seam-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "取自 README 第 81 行与 artifacts/demo_v02_report.md 第 8–9 行。全部为 demo 规模（4–5 块）的实测重启率。",
+  "claims": [
+    {
+      "id": "seam-no-claim-restart-100",
+      "kind": "quant_claim",
+      "evidence": "artifacts/demo_v02_report.md",
+      "source_date": "2026-12-24",
+      "value": 100,
+      "unit": "% (重启率)",
+      "reconciled": true,
+      "derivation": "多块·有接缝判 FAIL → 5 单位 / 5 块，重启率 100%（第 8 行）",
+      "can_be_quoted": true,
+      "quote_scope": "demo 规模（5 块）实测；不得外推为生产规模必然重启"
+    },
+    {
+      "id": "seam-with-claim-restart-0",
+      "kind": "quant_claim",
+      "evidence": "artifacts/demo_v02_report.md",
+      "source_date": "2026-12-24",
+      "value": 0,
+      "unit": "% (重启率)",
+      "reconciled": true,
+      "derivation": "多块·有认领判 PASS → 4 单位 / 4 块，重启率 0%（第 9 行）",
+      "can_be_quoted": true,
+      "quote_scope": "同上；强断言须与 100% 反例成对出现，单给 0% 会掩盖无认领情形"
+    },
+    {
+      "id": "seam-dim-43-to-0",
+      "kind": "quant_claim",
+      "evidence": "README.md",
+      "source_date": "2026-12-24",
+      "value": 43,
+      "unit": "% (dim 改造前重启率)",
+      "reconciled": true,
+      "derivation": "加渐弱收束（dim）后重启率 43% → 0%（第 81 行）",
+      "can_be_quoted": true,
+      "quote_scope": "改造前后同一 demo 配置对比；引用须同时给出改造后 0%，否则 43% 是旧口径"
+    }
+  ],
+  "unregistered_note": "judge 判据（有接缝判 FAIL / 有认领判 PASS）属判据，不入 claim。"
 }
