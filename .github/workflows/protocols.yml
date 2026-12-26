@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout target repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Checkout protocol toolkit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: YIMENGLAOSHI/frontier-watch
           path: .frontier-watch
