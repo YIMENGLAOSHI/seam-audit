@@ -29,10 +29,7 @@ jobs:
       - name: Run protocol gate
         run: |
           set +e
-          python .frontier-watch/tools/protocol_check.py \\
-            --claims protocols/claims.json \\
-            --docs . \\
-            --repo .
+          python .frontier-watch/tools/protocol_check.py --claims protocols/claims.json --docs . --repo .
           code=$?
           if [ "$code" -eq 1 ]; then
             echo "::warning::protocol gate passed with warnings (exit 1); see log above"
