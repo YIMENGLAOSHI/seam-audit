@@ -1,0 +1,6 @@
+{
+  "repo": "seam-audit",
+  "protocols_version": "v0.2.0",
+  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
+  "claims": []
+}
