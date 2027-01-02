@@ -27,7 +27,7 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/YIMENGLAOSHI/seam-audit
             org.opencontainers.image.description=Seam audit toolchain (generalized from music breath to ECU/streams)
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: true
