@@ -29,10 +29,35 @@ jobs:
       - name: Run protocol gate
         run: |
           set +e
-          python .frontier-watch/tools/protocol_check.py --claims protocols/claims.json --docs . --repo .
+          mkdir -p gate-out
+          git -C .frontier-watch rev-parse HEAD > gate-out/toolkit-sha.txt 2> /dev/null || echo unknown > gate-out/toolkit-sha.txt
+          python .frontier-watch/tools/protocol_check.py --claims protocols/claims.json --docs . --repo . --json > gate-out/protocol-gate.json 2> gate-out/protocol-gate.err
           code=$?
+          echo "$code" > gate-out/exit-code.txt
+          if [ -s gate-out/protocol-gate.json ]; then cat gate-out/protocol-gate.json; fi
+          if [ -s gate-out/protocol-gate.err ]; then echo "--- stderr ---"; cat gate-out/protocol-gate.err; fi
+          verdict=$(python -c "import json;print(json.load(open('gate-out/protocol-gate.json')).get('verdict','unknown'))" 2> /dev/null || echo unreadable)
+          ver=$(python -c "import json;print(json.load(open('gate-out/protocol-gate.json')).get('version','unknown'))" 2> /dev/null || echo unreadable)
+          {
+            echo "## protocol gate"
+            echo ""
+            echo "| item | value |"
+            echo "| --- | --- |"
+            echo "| toolkit sha | \`$(cat gate-out/toolkit-sha.txt)\` |"
+            echo "| tool version | $ver |"
+            echo "| exit code | $code |"
+            echo "| verdict | **$verdict** |"
+          } >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" -eq 1 ]; then
-            echo "::warning::protocol gate passed with warnings (exit 1); see log above"
+            echo "::warning::protocol gate passed with warnings (exit 1); verdict is in the gate-out artifact"
             exit 0
           fi
           exit "$code"
+
+      - name: Upload gate result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protocol-gate-result
+          path: gate-out/
+          if-no-files-found: warn
